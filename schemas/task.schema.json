@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "action"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "action": {
+      "enum": [
+        "ping",
+        "cad_test",
+        "geometry"
+      ]
+    },
+    "input": {
+      "type": "string",
+      "pattern": "^[\\p{L}\\d_-][\\p{L}\\d _-]*(/[\\p{L}\\d_-][\\p{L}\\d _-]*)*\\.dwg$"
+    },
+    "output": {
+      "type": "string",
+      "pattern": "^[\\p{L}\\d_-][\\p{L}\\d _-]*(/[\\p{L}\\d_-][\\p{L}\\d _-]*)*\\.dwg$"
+    },
+    "geometry": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5000,
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 4,
+        "items": {
+          "type": "number",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "if": {
+          "maxItems": 3
+        },
+        "then": {
+          "prefixItems": [
+            true,
+            true,
+            {
+              "exclusiveMinimum": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "action": {
+        "const": "geometry"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "output",
+      "geometry"
+    ]
+  },
+  "additionalProperties": false
+}

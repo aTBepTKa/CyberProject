@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "run",
+    "id",
+    "status",
+    "message"
+  ],
+  "properties": {
+    "version": {
+      "const": "2.0.1"
+    },
+    "run": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "error"
+      ]
+    },
+    "message": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "id": "CadWorker",
+      "version": "2.0.1",
+      "purpose": "Generate and reopen DWG, verify LINE and CIRCLE on CW_GEOMETRY",
+      "entrypoint": "tools/CadWorker/Start.cmd",
+      "requires": [
+        "Windows PowerShell 5.1",
+        "AutoCAD Core Console 2023 ru-RU",
+        "acadiso.dwt"
+      ],
+      "input": "schemas/task.schema.json",
+      "output": "schemas/result.schema.json",
+      "operations": [
+        "ping",
+        "cad_test",
+        "geometry"
+      ],
+      "status": "prototype",
+      "scope": "local project, trusted inputs, 2D"
+    }
+  ]
+}

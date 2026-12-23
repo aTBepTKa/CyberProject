@@ -1,6 +1,22 @@
 {
   "tools": [
     {
+      "id": "FileInventory",
+      "version": "1.0.0",
+      "purpose": "Recursively inventory files and write CSV and JSON reports",
+      "entrypoint": "tools/FileInventory/file_inventory.py",
+      "requires": [
+        "Python 3.8+ (standard library only)"
+      ],
+      "input": "Source folder path and report output folder path via command line",
+      "output": "inventory.csv and inventory.json",
+      "operations": [
+        "inventory"
+      ],
+      "status": "prototype",
+      "scope": "local files, read-only source scan"
+    },
+    {
       "id": "CadWorker",
       "version": "2.0.1",
       "purpose": "Generate and reopen DWG, verify LINE and CIRCLE on CW_GEOMETRY",
